@@ -1,0 +1,10 @@
+graph LR
+  A[INTAKE] --> B[UNDERSTAND]
+  B --> C[PREPARE]
+  C --> D[RETRIEVE]
+  D --> E[MATCH_TWO_WAY]
+  E -- low score --> F[CHECKPOINT_HITL]
+  F --> G[HITL_DECISION]
+  G -- ACCEPT --> H[RECONCILE]
+  G -- REJECT --> I[COMPLETE]
+  H --> J[APPROVE] --> K[POSTING] --> L[NOTIFY] --> M[COMPLETE]

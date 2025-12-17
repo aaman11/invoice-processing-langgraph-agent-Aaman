@@ -1,0 +1,29 @@
+.
+├── README.md
+├── requirements.txt
+├── workflow_config.json                 # LangGraph Agent Config (JSON)
+├── app/
+│   ├── __init__.py
+│   ├── main.py                          # FastAPI app + agent executor
+│   ├── workflow/
+│   │   ├── __init__.py
+│   │   ├── state.py                     # TypedState schema
+│   │   ├── nodes.py                     # All 12 stage implementations
+│   │   ├── graph.py                     # LangGraph build logic
+│   │   └── config.py                    # MCP/Bigtool mappings
+│   ├── tools/
+│   │   ├── ocr.py
+│   │   ├── enrichment.py
+│   │   ├── erp.py
+│   │   └── db_checkpointer.py
+│   └── api/
+│       ├── routes.py                    # /accept-review-decision, /process
+│       └── models.py                    # Pydantic schemas
+├── demo/
+│   ├── sample_invoice.json
+│   ├── run_demo.py
+│   └── demo_output.json
+├── tests/
+│   └── test_workflow.py
+├── Dockerfile (optional)
+└── ai-notes/ (optional but encouraged)

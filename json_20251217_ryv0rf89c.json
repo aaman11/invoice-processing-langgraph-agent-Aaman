@@ -1,0 +1,21 @@
+{
+  "input_schema": { "invoice_payload": "object", "attachments": "array" },
+  "stages": [
+    { "name": "INTAKE", "mode": "deterministic", "server": "COMMON" },
+    { "name": "UNDERSTAND", "mode": "deterministic", "server": "ATLAS", "bigtool": "ocr_provider" },
+    { "name": "CHECKPOINT_HITL", "mode": "deterministic", "server": "COMMON" },
+    { "name": "HITL_DECISION", "mode": "non-deterministic", "server": "ATLAS" },
+    ...
+  ],
+  "bigtool_config": {
+    "ocr_provider": ["google_vision", "aws_textract", "tesseract"],
+    "enrichment_tool": ["clearbit", "vendor_db"],
+    "erp_connector": ["sap", "oracle"],
+    "db_tool": ["postgres", "sqlite"]
+  },
+  "hitl": {
+    "checkpoint_on": "MATCH_TWO_WAY",
+    "resume_endpoint": "/accept-review-decision",
+    "review_url_template": "https://invoice-flow-98bbdc12.base44.app/review/{workflow_id}"
+  }
+}
